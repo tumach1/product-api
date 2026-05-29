@@ -3,7 +3,8 @@ package com.example.productapi.service;
 import com.example.productapi.entity.Product;
 import com.example.productapi.repository.ProductRepository;
 import org.springframework.stereotype.Service;
-
+import com.example.productapi.dto.ProductRequestDTO;
+import com.example.productapi.dto.ProductResponseDTO;
 import java.util.List;
 
 @Service
@@ -15,31 +16,54 @@ public class ProductService {
         this.repository = repository;
     }
 
-    public List<Product> getAll() {
-        return repository.findAll();
+    public List<ProductResponseDTO> getAll() {
+        return repository.findAll()
+                .stream()
+                .map(this::mapToDTO)
+                .toList();
     }
 
-    public Product getById(Long id) {
+    public ProductResponseDTO getById(Long id) {
+        Product product = repository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Produkt nie został znaleziony"));
+
+        return mapToDTO(product);
+    }
+    private Product getEntityById(Long id) {
         return repository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Produkt nie został znaleziony"));
     }
 
-    public Product create(Product product) {
-        return repository.save(product);
+    public ProductResponseDTO create(ProductRequestDTO dto) {
+        Product product = new Product();
+
+        product.setName(dto.getName());
+        product.setPrice(dto.getPrice());
+        product.setQuantity(dto.getQuantity());
+
+        return mapToDTO(repository.save(product));
     }
 
-    public Product update(Long id, Product product) {
-        Product existingProduct = getById(id);
+    public ProductResponseDTO update(Long id, ProductRequestDTO dto) {
+        Product existingProduct = getEntityById(id);
 
-        existingProduct.setName(product.getName());
-        existingProduct.setPrice(product.getPrice());
-        existingProduct.setQuantity(product.getQuantity());
+        existingProduct.setName(dto.getName());
+        existingProduct.setPrice(dto.getPrice());
+        existingProduct.setQuantity(dto.getQuantity());
 
-        return repository.save(existingProduct);
+        return mapToDTO(repository.save(existingProduct));
     }
 
     public void delete(Long id) {
-        Product product = getById(id);
+        Product product = getEntityById(id);
         repository.delete(product);
+    }
+    private ProductResponseDTO mapToDTO(Product product) {
+        return new ProductResponseDTO(
+                product.getId(),
+                product.getName(),
+                product.getPrice(),
+                product.getQuantity()
+        );
     }
 }

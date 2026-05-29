@@ -3,7 +3,8 @@ package com.example.productapi.controller;
 import com.example.productapi.entity.Product;
 import com.example.productapi.service.ProductService;
 import org.springframework.web.bind.annotation.*;
-
+import com.example.productapi.dto.ProductRequestDTO;
+import com.example.productapi.dto.ProductResponseDTO;
 import java.util.List;
 
 @RestController
@@ -17,20 +18,20 @@ public class ProductController {
     }
 
     @GetMapping
-    public List<Product> getAllProducts() {
+    public List<ProductResponseDTO> getAllProducts() {
         return service.getAll();
     }
 
     @GetMapping("/{id}")
-    public Product getProductById(@PathVariable Long id) {
+    public ProductResponseDTO getProductById(@PathVariable Long id) {
         return service.getById(id);
     }
     @PostMapping
-    public Product createProduct(@RequestBody Product product) {
+    public ProductResponseDTO createProduct(@RequestBody ProductRequestDTO product) {
         return service.create(product);
     }
     @PutMapping("/{id}")
-    public Product updateProduct(@PathVariable Long id, @RequestBody Product product) {
+    public ProductResponseDTO updateProduct(@PathVariable Long id, @RequestBody ProductRequestDTO product) {
         return service.update(id, product);
     }
     @DeleteMapping("/{id}")
