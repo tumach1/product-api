@@ -5,6 +5,8 @@ import com.example.productapi.repository.ProductRepository;
 import org.springframework.stereotype.Service;
 import com.example.productapi.dto.ProductRequestDTO;
 import com.example.productapi.dto.ProductResponseDTO;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.server.ResponseStatusException;
 import java.util.List;
 
 @Service
@@ -25,13 +27,18 @@ public class ProductService {
 
     public ProductResponseDTO getById(Long id) {
         Product product = repository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Produkt nie został znaleziony"));
-
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND,
+                        "Produkt nie został znaleziony"
+                ));
         return mapToDTO(product);
     }
     private Product getEntityById(Long id) {
         return repository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Produkt nie został znaleziony"));
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND,
+                        "Produkt nie został znaleziony"
+                ));
     }
 
     public ProductResponseDTO create(ProductRequestDTO dto) {
