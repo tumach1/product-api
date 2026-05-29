@@ -25,4 +25,8 @@ public class ProductController {
     public Product getProductById(@PathVariable Long id) {
         return service.getById(id);
     }
+    @PostMapping
+    public Product createProduct(@RequestBody Product product) {
+        return service.create(product);
+    }
 }
