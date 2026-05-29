@@ -6,7 +6,7 @@ import org.springframework.web.bind.annotation.*;
 import com.example.productapi.dto.ProductRequestDTO;
 import com.example.productapi.dto.ProductResponseDTO;
 import java.util.List;
-
+import jakarta.validation.Valid;
 @RestController
 @RequestMapping("/api/products")
 public class ProductController {
@@ -27,11 +27,11 @@ public class ProductController {
         return service.getById(id);
     }
     @PostMapping
-    public ProductResponseDTO createProduct(@RequestBody ProductRequestDTO product) {
+    public ProductResponseDTO createProduct(@Valid @RequestBody ProductRequestDTO product) {
         return service.create(product);
     }
     @PutMapping("/{id}")
-    public ProductResponseDTO updateProduct(@PathVariable Long id, @RequestBody ProductRequestDTO product) {
+    public ProductResponseDTO updateProduct(@PathVariable Long id, @Valid @RequestBody ProductRequestDTO product) {
         return service.update(id, product);
     }
     @DeleteMapping("/{id}")
